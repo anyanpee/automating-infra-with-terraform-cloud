@@ -1,0 +1,7 @@
+---
+- name: Deploy tooling application
+  hosts: pbl-tooling
+  gather_facts: true
+  roles:
+    - common
+    - tooling

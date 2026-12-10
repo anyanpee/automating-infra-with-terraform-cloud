@@ -1,0 +1,38 @@
+---
+- name: Install Apache and PHP
+  ansible.builtin.yum:
+    name:
+      - httpd
+      - php
+      - php-mysqlnd
+      - php-fpm
+      - php-json
+      - amazon-efs-utils
+    state: present
+  become: true
+
+- name: Create EFS mount point
+  ansible.builtin.file:
+    path: "{{ efs_mount_point }}"
+    state: directory
+    owner: apache
+    group: apache
+    mode: '0755'
+  become: true
+
+- name: Mount EFS filesystem
+  ansible.posix.mount:
+    path: "{{ efs_mount_point }}"
+    src: "{{ efs_id }}:/"
+    fstype: efs
+    opts: defaults,_netdev
+    state: mounted
+  become: true
+  when: efs_id is defined
+
+- name: Ensure Apache is enabled and started
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+  become: true

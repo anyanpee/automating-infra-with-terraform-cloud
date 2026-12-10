@@ -1,0 +1,26 @@
+---
+- name: Install Apache and PHP
+  ansible.builtin.yum:
+    name:
+      - httpd
+      - php
+      - php-mysqlnd
+      - php-fpm
+      - php-json
+      - git
+    state: present
+  become: true
+
+- name: Clone tooling application
+  ansible.builtin.git:
+    repo: https://github.com/darey-io/tooling.git
+    dest: /var/www/html
+    force: true
+  become: true
+
+- name: Ensure Apache is enabled and started
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+  become: true

@@ -1,0 +1,4 @@
+# Variables available to every host
+ansible_python_interpreter: /usr/bin/python3
+project_name: pbl
+region: us-east-1

@@ -1,0 +1,7 @@
+---
+- name: Configure nginx reverse proxy
+  hosts: pbl-nginx
+  gather_facts: true
+  roles:
+    - common
+    - nginx

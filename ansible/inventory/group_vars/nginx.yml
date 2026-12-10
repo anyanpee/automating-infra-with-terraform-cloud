@@ -1,0 +1,4 @@
+# Variables for nginx hosts only
+nginx_port: 80
+wordpress_backend: "{{ hostvars[groups['pbl-wordpress'][0]]['ansible_host'] | default('localhost') }}"
+tooling_backend: "{{ hostvars[groups['pbl-tooling'][0]]['ansible_host'] | default('localhost') }}"

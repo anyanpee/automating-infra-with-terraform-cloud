@@ -1,0 +1,38 @@
+# Terraform state files - never commit these
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl
+
+# Variable files that may contain secrets
+terraform.tfvars
+*.auto.tfvars
+
+# Crash and override files
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Packer artifacts
+packer_cache/
+*.box
+
+# Ansible sensitive files
+ansible/group_vars/all/vault.yml
+ansible/*.retry
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Packer variable files
+packer/variables.pkrvars.hcl

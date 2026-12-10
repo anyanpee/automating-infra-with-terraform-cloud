@@ -1,0 +1,6 @@
+---
+- name: Configure bastion host
+  hosts: pbl-bastion
+  gather_facts: true
+  roles:
+    - common

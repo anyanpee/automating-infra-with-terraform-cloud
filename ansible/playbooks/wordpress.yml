@@ -1,0 +1,7 @@
+---
+- name: Deploy WordPress
+  hosts: pbl-wordpress
+  gather_facts: true
+  roles:
+    - common
+    - wordpress

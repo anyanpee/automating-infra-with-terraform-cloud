@@ -1,0 +1,5 @@
+# Variables for wordpress hosts only
+wordpress_db_name: pbldb
+wordpress_db_user: admin
+wordpress_db_host: "{{ rds_endpoint | default('localhost') }}"
+efs_mount_point: /var/www/html
