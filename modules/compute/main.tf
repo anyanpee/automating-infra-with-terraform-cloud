@@ -55,7 +55,7 @@ resource "aws_launch_template" "bastion" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
-  user_data = filebase64("${path.root}/bastion.sh")
+  user_data = filebase64("${path.module}/bastion.sh")
 
   tags = {
     Name        = "${var.project_name}-bastion-lt"
@@ -97,7 +97,7 @@ resource "aws_launch_template" "nginx" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
-  user_data = filebase64("${path.root}/nginx.sh")
+  user_data = filebase64("${path.module}/nginx.sh")
 
   tags = {
     Name        = "${var.project_name}-nginx-lt"
@@ -141,7 +141,7 @@ resource "aws_launch_template" "wordpress" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
-  user_data = filebase64("${path.root}/wordpress.sh")
+  user_data = filebase64("${path.module}/wordpress.sh")
 
   tags = {
     Name        = "${var.project_name}-wordpress-lt"
@@ -185,7 +185,7 @@ resource "aws_launch_template" "tooling" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
-  user_data = filebase64("${path.root}/tooling.sh")
+  user_data = filebase64("${path.module}/tooling.sh")
 
   tags = {
     Name        = "${var.project_name}-tooling-lt"
