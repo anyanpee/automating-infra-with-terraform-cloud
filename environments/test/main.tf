@@ -1,17 +1,16 @@
 terraform {
+  cloud {
+    organization = "pbl-org"
+    workspaces {
+      name = "pbl-test"
+    }
+  }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
-  }
-
-  backend "s3" {
-    bucket         = "pbl-terraform-state-257394496890"
-    key            = "environments/test/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "pbl-terraform-locks"
-    encrypt        = true
   }
 }
 
