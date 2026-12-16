@@ -43,3 +43,5 @@ PBL/
 - Secrets managed via Terraform Cloud workspace variables
 - No credentials or .tfvars files committed to this repository
 - See terraform.tfvars.example for required variable structure
+
+Dev branch automatic trigger test - Terraform Cloud.
