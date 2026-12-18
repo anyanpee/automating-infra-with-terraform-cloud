@@ -47,3 +47,5 @@ PBL/
 Dev branch automatic trigger test - Terraform Cloud.
 
 Testing automatic Terraform Cloud runs from VS Code.
+
+OAuth trigger verification - Test 2.
