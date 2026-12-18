@@ -45,3 +45,5 @@ PBL/
 - See terraform.tfvars.example for required variable structure
 
 Dev branch automatic trigger test - Terraform Cloud.
+
+Testing automatic Terraform Cloud runs from VS Code.
